@@ -1,0 +1,33 @@
+{
+  "name": "قصة صالح عليه السلام - تطبيق تفاعلي تعليمي",
+  "short_name": "قصة صالح",
+  "description": "تطبيق تفاعلي تعليمي يحكي قصة النبي صالح عليه السلام ونبي قوم ثمود، مع خط زمني، خريطة، معجزة الناقة، واختبار تفاعلي",
+  "start_url": "index.html",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#fdfbf7",
+  "theme_color": "#78350f",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

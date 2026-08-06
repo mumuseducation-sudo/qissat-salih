@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق قصة صالح عليه السلام | تفاعلي تعليمي</title>
+
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#78350f">
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Cairo & Amiri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        rockSand: '#d97706',
+                        stoneBeige: '#fef3c7',
+                        mountainSlate: '#334155',
+                        camelAmber: '#b45309',
+                        desertRose: '#e11d48'
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        amiri: ['Amiri', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #fdfbf7;
+            color: #1e293b;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .dark body {
+            background-color: #0f172a;
+            color: #f1f5f9;
+        }
+
+        .font-quran {
+            font-family: 'Amiri', serif;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+        .dark .custom-scrollbar::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #d97706;
+            border-radius: 8px;
+        }
+
+        .card-glow {
+            box-shadow: 0 4px 20px -2px rgba(217, 119, 6, 0.12);
+        }
+
+        .dark .card-glow {
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
+        }
+
+        .bg-stone-pattern {
+            background-image: radial-gradient(#d97706 0.75px, transparent 0.75px), radial-gradient(#d97706 0.75px, #fdfbf7 0.75px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            opacity: 0.1;
+        }
+
+        .dark .bg-stone-pattern {
+            background-image: radial-gradient(#f59e0b 0.75px, transparent 0.75px), radial-gradient(#f59e0b 0.75px, #0f172a 0.75px);
+            opacity: 0.08;
+        }
+
+        @keyframes mountainPulse {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .floating-icon {
+            animation: mountainPulse 3.5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-200 selection:text-amber-900 custom-scrollbar">
+
+    <!-- Background Pattern -->
+    <div class="fixed inset-0 bg-stone-pattern pointer-events-none -z-10"></div>
+
+    <!-- Application Main Header -->
+    <header class="bg-gradient-to-r from-amber-950 via-stone-900 to-amber-900 text-amber-100 shadow-xl border-b-4 border-amber-600 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-3">
+                
+                <!-- Logo & Main Title -->
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-500/20 border-2 border-amber-400 flex items-center justify-center text-amber-300 text-2xl shadow-inner floating-icon">
+                        <i class="fa-solid fa-mountain-city"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-black text-white tracking-wide font-quran flex items-center gap-2">
+                            قصة صالح عليه السلام
+                            <span class="text-xs bg-amber-500 text-slate-950 font-sans px-2.5 py-0.5 rounded-full font-bold">نبي قوم ثمود</span>
+                        </h1>
+                        <p class="text-xs text-amber-200/80">أرسله الله إلى قوم ثمود بالحِجْر | صاحب الناقة والمعجزة الخالدة</p>
+                    </div>
+                </div>
+
+                <!-- Verse Display Header -->
+                <div class="hidden lg:block bg-black/40 backdrop-blur px-4 py-1.5 rounded-xl border border-amber-500/30 text-center">
+                    <p class="font-quran text-amber-200 text-sm">
+                        ﴿ فَنَاقَةُ اللَّهِ لَكُمْ آيَةً ﴾
+                        <span class="text-xs text-amber-400 font-sans font-semibold mr-1">[الشعراء: 155]</span>
+                    </p>
+                </div>
+
+                <!-- Audio Controls & Dark Mode -->
+                <div class="flex items-center space-x-2 space-x-reverse">
+                    <button id="narrationBtn" onclick="toggleAudioNarration()" title="تشغيل / إيقاف القراءة الصوتية" class="p-2.5 rounded-xl bg-amber-800/60 hover:bg-amber-700 text-amber-100 border border-amber-500/40 transition flex items-center gap-1.5 text-xs font-bold">
+                        <i id="soundIcon" class="fa-solid fa-volume-high text-amber-400"></i>
+                        <span id="soundText" class="hidden sm:inline">القراءة الصوتية</span>
+                    </button>
+
+                    <button onclick="toggleDarkMode()" title="تغيير المظهر" class="p-2.5 rounded-xl bg-amber-800/60 hover:bg-amber-700 text-amber-100 border border-amber-500/40 transition">
+                        <i class="fa-solid fa-moon text-amber-300 dark:hidden"></i>
+                        <i class="fa-solid fa-sun text-amber-400 hidden dark:block"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="bg-slate-950/80 border-t border-amber-800/50 backdrop-blur-md">
+            <div class="max-w-7xl mx-auto px-4 flex items-center justify-start sm:justify-center overflow-x-auto gap-2 py-2 text-sm custom-scrollbar">
+                <button onclick="switchTab('dashboard')" id="tab-dashboard" class="tab-btn active-tab px-4 py-2 rounded-xl font-bold transition flex items-center gap-2 whitespace-nowrap bg-amber-500 text-slate-950 shadow-md">
+                    <i class="fa-solid fa-house"></i>
+                    اللوحة الرئيسية
+                </button>
+                <button onclick="switchTab('timeline')" id="tab-timeline" class="tab-btn px-4 py-2 rounded-xl font-bold transition flex items-center gap-2 whitespace-nowrap text-amber-200 hover:bg-amber-800/60">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    أحداث القصة والخط الزمني
+                </button>
+                <button onclick="switchTab('map')" id="tab-map" class="tab-btn px-4 py-2 rounded-xl font-bold transition flex items-center gap-2 whitespace-nowrap text-amber-200 hover:bg-amber-800/60">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    مكانه وزمانه (الحِجْر)
+                </button>
+                <button onclick="switchTab('miracle')" id="tab-miracle" class="tab-btn px-4 py-2 rounded-xl font-bold transition flex items-center gap-2 whitespace-nowrap text-amber-200 hover:bg-amber-800/60">
+                    <i class="fa-solid fa-hands-praying"></i>
+                    معجزة الناقة والدروس
+                </button>
+                <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn px-4 py-2 rounded-xl font-bold transition flex items-center gap-2 whitespace-nowrap text-amber-200 hover:bg-amber-800/60">
+                    <i class="fa-solid fa-circle-question"></i>
+                    اختبار المعلومات
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+        <!-- SECTION 1: DASHBOARD OVERVIEW -->
+        <section id="sec-dashboard" class="tab-content space-y-8 animate-fade">
+            
+            <!-- Hero Banner -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-amber-950 to-amber-900 text-white p-6 sm:p-10 shadow-2xl border-2 border-amber-500/40">
+                <div class="absolute -left-10 -bottom-10 opacity-10 text-9xl text-amber-200 pointer-events-none">
+                    <i class="fa-solid fa-mountain-city"></i>
+                </div>
+                <div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+                    <div class="md:col-span-2 space-y-3">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="bg-amber-500/20 border border-amber-400/50 text-amber-300 px-3 py-1 rounded-full text-xs font-bold inline-block">
+                                ✨ نبي أرسل إلى قوم ثمود
+                            </span>
+                            <span class="bg-rose-500/20 border border-rose-400/50 text-rose-200 px-3 py-1 rounded-full text-xs font-bold inline-block">
+                                أهل الحِجْر ونحات الجبال
+                            </span>
+                        </div>
+                        <h2 class="text-3xl sm:text-4xl font-black font-quran text-amber-100">سيرة سيدنا صالح عليه السلام</h2>
+                        <p class="text-amber-100/90 text-sm sm:text-base leading-relaxed">
+                            هو **صالح بن عبد بن حارث بن عليق من ثمود**. أرسله الله تبارك وتعالى نبياً رسولاً إلى قوم ثمود، ليعدلوا عن عبادة الأصنام وينبذوا الفساد، ويدعوهم إلى توحيد الله وحده. وكان قومه يسكنون بمنطقة «الحِجْر» وينحتون البيوت الفارهة والحصون في الجبال.
+                        </p>
+                        <div class="pt-2 flex flex-wrap gap-3">
+                            <button onclick="switchTab('timeline')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-2.5 rounded-xl transition shadow-lg flex items-center gap-2 text-sm">
+                                <i class="fa-solid fa-play"></i>
+                                استكشف خط الأحداث (6 مراحل)
+                            </button>
+                            <button onclick="playVerseAudio()" class="bg-slate-950 hover:bg-slate-900 text-amber-200 border border-amber-500/40 font-semibold px-4 py-2.5 rounded-xl transition flex items-center gap-2 text-sm">
+                                <i class="fa-solid fa-volume-low"></i>
+                                استمع للآية الكريمة
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Target / Goal Card based on infographic -->
+                    <div class="bg-black/40 backdrop-blur-md p-5 rounded-2xl border border-amber-500/30 space-y-3">
+                        <h3 class="text-amber-400 font-bold text-sm border-b border-amber-500/30 pb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-bullseye text-amber-400"></i>
+                            الهدف الرئيسي من القصة
+                        </h3>
+                        <ul class="text-xs sm:text-sm space-y-2.5 text-amber-100">
+                            <li class="flex items-center gap-2 bg-amber-950/40 p-2 rounded-xl border border-amber-500/20">
+                                <i class="fa-solid fa-heart text-amber-400"></i>
+                                <span><b>تعلم الصبر</b> على الدعوة إلى الله.</span>
+                            </li>
+                            <li class="flex items-center gap-2 bg-amber-950/40 p-2 rounded-xl border border-amber-500/20">
+                                <i class="fa-solid fa-hand-holding-hand text-amber-400"></i>
+                                <span><b>طاعة الله</b> واتباع أنبيائه ورسله.</span>
+                            </li>
+                            <li class="flex items-center gap-2 bg-amber-950/40 p-2 rounded-xl border border-amber-500/20">
+                                <i class="fa-solid fa-shield-cat text-rose-400"></i>
+                                <span><b>معرفة عاقبة</b> الكذب والعناد والتكبر.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard 3 Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                <!-- Card 1: معنى اسمه -->
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-amber-200 dark:border-slate-700 shadow-md card-glow space-y-4">
+                    <div class="flex items-center gap-3 border-b border-amber-100 dark:border-slate-700 pb-3">
+                        <div class="w-10 h-10 rounded-2xl bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-400 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-signature"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-amber-900 dark:text-amber-200">معنى اسم «صالح»</h3>
+                    </div>
+                    <div class="p-3 bg-amber-50 dark:bg-slate-700/50 rounded-2xl border border-amber-200 dark:border-slate-600">
+                        <span class="text-sm font-bold text-amber-800 dark:text-amber-300 block mb-1">🏷️ في اللغة والتفسير:</span>
+                        <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                            اسم <b>«صالح»</b> مشتق من **الصلاح**، وهو ضِدّ الفساد. وكان عليه السلام مثالاً للصلاح والإصلاح في قومه، حيث دعاهم لإصلاح عقيدتهم وأخلاقهم وتوحيد الله وحده ونبذ عبادة الأصنام.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 2: أهم ما تعلمه الناس على يديه -->
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-amber-200 dark:border-slate-700 shadow-md card-glow space-y-4">
+                    <div class="flex items-center gap-3 border-b border-amber-100 dark:border-slate-700 pb-3">
+                        <div class="w-10 h-10 rounded-2xl bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-blue-900 dark:text-blue-200">أهم ما تعلمه الناس على يديه</h3>
+                    </div>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                        <li class="flex items-center gap-2 p-1.5 rounded-lg bg-slate-50 dark:bg-slate-700/30">
+                            <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                            <span><b>توحيد الله وعبادته</b> ونبذ الشرك والآلهة.</span>
+                        </li>
+                        <li class="flex items-center gap-2 p-1.5 rounded-lg bg-slate-50 dark:bg-slate-700/30">
+                            <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                            <span><b>الصبر على أذى القوم</b> والثبات على الحق.</span>
+                        </li>
+                        <li class="flex items-center gap-2 p-1.5 rounded-lg bg-slate-50 dark:bg-slate-700/30">
+                            <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                            <span><b>عدم الكذب</b> على الله وعلى ورسله.</span>
+                        </li>
+                        <li class="flex items-center gap-2 p-1.5 rounded-lg bg-slate-50 dark:bg-slate-700/30">
+                            <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                            <span><b>شكر نعمة الله</b> وعدم التكبر والعلو في الأرض.</span>
+                        </li>
+                        <li class="flex items-center gap-2 p-1.5 rounded-lg bg-slate-50 dark:bg-slate-700/30">
+                            <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                            <span>أن <b>المعجزات والآيات</b> هي حصراً من عند الله.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card 3: هل تعلم؟ حقيقة عن ثمود -->
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-amber-200 dark:border-slate-700 shadow-md card-glow space-y-4">
+                    <div class="flex items-center gap-3 border-b border-amber-100 dark:border-slate-700 pb-3">
+                        <div class="w-10 h-10 rounded-2xl bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-400 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-lightbulb"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-amber-900 dark:text-amber-200">هل تعلم ؟</h3>
+                    </div>
+                    <div class="bg-amber-50 dark:bg-slate-700/60 p-4 rounded-2xl border border-amber-300 dark:border-slate-600 space-y-2">
+                        <span class="text-xs font-bold text-amber-800 dark:text-amber-300 block">🏛️ قوة ثمود ونحت الجبال:</span>
+                        <p class="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+                            أن قوم **ثمود** كانوا من أقوى الأمم في البناء والهندسة، حيث بنوا الحصون والقصور في السهول، **وينحتون الجبال بيوتاً آمنين**، لكن قواهم لم تمنع عنهم عذاب الله لما أصروا على ذنوبهم وعقروا الناقة!
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SECTION 2: STORY TIMELINE (6 STEPS MATCHING INFOGRAPHIC) -->
+        <section id="sec-timeline" class="tab-content hidden space-y-8 animate-fade">
+            
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 text-xs font-bold px-3 py-1 rounded-full">
+                    ⏱️ أهم أحداث قصة سيدنا صالح (1 - 6)
+                </span>
+                <h2 class="text-3xl font-black font-quran text-amber-900 dark:text-amber-300">تسلسل الأحداث والمعجزة والعذاب</h2>
+                <p class="text-sm text-slate-600 dark:text-slate-400">انتقِل بين الخطوات الست للتعرف على بعثة صالح ودعوته والمعجزة حتى النهاية</p>
+            </div>
+
+            <!-- Stepper Buttons Bar -->
+            <div class="flex items-center justify-between max-w-5xl mx-auto bg-white dark:bg-slate-800 p-4 rounded-2xl shadow-sm border border-amber-200 dark:border-slate-700 overflow-x-auto custom-scrollbar">
+                <button onclick="jumpToStep(1)" id="stepBtn-1" class="step-nav-btn flex-1 min-w-[110px] text-center p-2 rounded-xl transition font-bold text-xs flex flex-col items-center gap-1 bg-amber-500 text-slate-950 shadow">
+                    <span class="w-7 h-7 rounded-full bg-slate-950 text-amber-400 flex items-center justify-center font-bold">1</span>
+                    بعثة صالح
+                </button>
+                <div class="w-3 h-0.5 bg-amber-300 dark:bg-slate-700"></div>
+                <button onclick="jumpToStep(2)" id="stepBtn-2" class="step-nav-btn flex-1 min-w-[110px] text-center p-2 rounded-xl transition font-bold text-xs flex flex-col items-center gap-1 text-slate-600 dark:text-slate-300 hover:bg-amber-100 dark:hover:bg-slate-700">
+                    <span class="w-7 h-7 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 flex items-center justify-center font-bold">2</span>
+                    الدعوة للتوحيد
+                </button>
+                <div class="w-3 h-0.5 bg-amber-300 dark:bg-slate-700"></div>
+                <button onclick="jumpToStep(3)" id="stepBtn-3" class="step-nav-btn flex-1 min-w-[110px] text-center p-2 rounded-xl transition font-bold text-xs flex flex-col items-center gap-1 text-slate-600 dark:text-slate-300 hover:bg-amber-100 dark:hover:bg-slate-700">
+                    <span class="w-7 h-7 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 flex items-center justify-center font-bold">3</span>
+                    إخراج الناقة
+                </button>
+                <div class="w-3 h-0.5 bg-amber-300 dark:bg-slate-700"></div>
+                <button onclick="jumpToStep(4)" id="stepBtn-4" class="step-nav-btn flex-1 min-w-[110px] text-center p-2 rounded-xl transition font-bold text-xs flex flex-col items-center gap-1 text-slate-600 dark:text-slate-300 hover:bg-amber-100 dark:hover:bg-slate-700">
+                    <span class="w-7 h-7 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 flex items-center justify-center font-bold">4</span>
+                    قسمة الماء
+                </button>
+                <div class="w-3 h-0.5 bg-amber-300 dark:bg-slate-700"></div>
+                <button onclick="jumpToStep(5)" id="stepBtn-5" class="step-nav-btn flex-1 min-w-[110px] text-center p-2 rounded-xl transition font-bold text-xs flex flex-col items-center gap-1 text-slate-600 dark:text-slate-300 hover:bg-amber-100 dark:hover:bg-slate-700">
+                    <span class="w-7 h-7 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 flex items-center justify-center font-bold">5</span>
+                    عقر الناقة
+                </button>
+                <div class="w-3 h-0.5 bg-amber-300 dark:bg-slate-700"></div>
+                <button onclick="jumpToStep(6)" id="stepBtn-6" class="step-nav-btn flex-1 min-w-[110px] text-center p-2 rounded-xl transition font-bold text-xs flex flex-col items-center gap-1 text-slate-600 dark:text-slate-300 hover:bg-amber-100 dark:hover:bg-slate-700">
+                    <span class="w-7 h-7 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 flex items-center justify-center font-bold">6</span>
+                    العذاب والتدمير
+                </button>
+            </div>
+
+            <!-- Story Step Dynamic Container Box -->
+            <div id="storyCardContainer" class="bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-10 border-2 border-amber-400 dark:border-amber-600 shadow-xl relative overflow-hidden transition-all duration-300">
+                <div id="storyCardContent"></div>
+
+                <!-- Step Prev/Next Controls -->
+                <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                    <button id="prevStoryBtn" onclick="prevStoryStep()" class="px-5 py-2.5 rounded-xl border border-amber-500 text-amber-700 dark:text-amber-300 hover:bg-amber-500 hover:text-slate-950 font-bold text-sm transition flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-right"></i>
+                        المرحلة السابقة
+                    </button>
+                    <span id="stepIndicator" class="text-xs font-bold text-slate-500 dark:text-slate-400">المرحلة 1 من 6</span>
+                    <button id="nextStoryBtn" onclick="nextStoryStep()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition shadow flex items-center gap-2">
+                        المرحلة التالية
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Visual Grid of the 6 steps -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                
+                <div onclick="jumpToStep(1)" class="cursor-pointer bg-white dark:bg-slate-800 p-5 rounded-2xl border border-amber-200 dark:border-slate-700 shadow hover:shadow-lg transition group">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="w-8 h-8 rounded-full bg-amber-500 text-slate-950 font-bold flex items-center justify-center text-sm">1</span>
+                        <i class="fa-solid fa-paper-plane text-amber-600 text-2xl group-hover:scale-110 transition"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-800 dark:text-slate-100 mb-2">1. بعث الله صالحاً إلى ثمود</h3>
+                    <p class="text-xs text-slate-600 dark:text-slate-400">أرسل الله تعالى صالحاً عليه السلام إلى قوم ثمود هادياً ومبشراً ونذيراً.</p>
+                </div>
+
+                <div onclick="jumpToStep(2)" class="cursor-pointer bg-white dark:bg-slate-800 p-5 rounded-2xl border border-amber-200 dark:border-slate-700 shadow hover:shadow-lg transition group">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="w-8 h-8 rounded-full bg-amber-500 text-slate-950 font-bold flex items-center justify-center text-sm">2</span>
+                        <i class="fa-solid fa-hands-praying text-amber-600 text-2xl group-hover:scale-110 transition"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-800 dark:text-slate-100 mb-2">2. الدعوة لتوحيد الله</h3>
+                    <p class="text-xs text-slate-600 dark:text-slate-400">دعاهم إلى عبادة الله وحده وترك عبادة الأصنام التي لا تنفع ولا تضر.</p>
+                </div>
+
+                <div onclick="jumpToStep(3)" class="cursor-pointer bg-white dark:bg-slate-800 p-5 rounded-2xl border border-amber-200 dark:border-slate-700 shadow hover:shadow-lg transition group">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="w-8 h-8 rounded-full bg-amber-500 text-slate-950 font-bold flex items-center justify-center text-sm">3</span>
+                        <i class="fa-solid fa-wand-magic-sparkles text-amber-500 text-2xl group-hover:scale-110 transition"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-800 dark:text-slate-100 mb-2">3. طلب المعجزة وإخراج الناقة</h3>
+                    <p class="text-xs text-slate-600 dark:text-slate-400">طلبوا منه معجزة محددة من الصخرة، فدعا الله فأخرج لهم الناقة آية مبصرة.</p>
+                </div>
+
+                <div onclick="jumpToStep(4)" class="cursor-pointer bg-white dark:bg-slate-800 p-5 rounded-2xl border border-amber-200 dark:border-slate-700 shadow hover:shadow-lg transition group">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="w-8 h-8 rounded-full bg-amber-500 text-slate-950 font-bold flex items-center justify-center text-sm">4</span>
+                        <i class="fa-solid fa-faucet-drip text-blue-500 text-2xl group-hover:scale-110 transition"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-800 dark:text-slate-100 mb-2">4. شرب الناقة وقسمة الماء</h3>
+                    <p class="text-xs text-slate-600 dark:text-slate-400">جعل لها يوماً تشرب فيه ويوماً لهم، وحذرهم من أن يمسوها بأي سوء.</p>
+                </div>
+
+                <div onclick="jumpToStep(5)" class="cursor-pointer bg-white dark:bg-slate-800 p-5 rounded-2xl border border-amber-200 dark:border-slate-700 shadow hover:shadow-lg transition group">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="w-8 h-8 rounded-full bg-amber-500 text-slate-950 font-bold flex items-center justify-center text-sm">5</span>
+                        <i class="fa-solid fa-skull text-rose-500 text-2xl group-hover:scale-110 transition"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-800 dark:text-slate-100 mb-2">5. عقر الناقة والعصيان</h3>
+                    <p class="text-xs text-slate-600 dark:text-slate-400">تآمر شقاة القوم وعقروا الناقة، وعتوا عن أمر ربهم واستعجلوا العذاب.</p>
+                </div>
+
+                <div onclick="jumpToStep(6)" class="cursor-pointer bg-white dark:bg-slate-800 p-5 rounded-2xl border border-amber-200 dark:border-slate-700 shadow hover:shadow-lg transition group">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="w-8 h-8 rounded-full bg-amber-500 text-slate-950 font-bold flex items-center justify-center text-sm">6</span>
+                        <i class="fa-solid fa-bolt text-amber-500 text-2xl group-hover:scale-110 transition"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-800 dark:text-slate-100 mb-2">6. أخذهم العذاب وتدميرهم</h3>
+                    <p class="text-xs text-slate-600 dark:text-slate-400">أخذتهم الصيحة والرجفة فأصبحوا في ديارهم جاثمين ودمروا دمراً.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SECTION 3: GEOGRAPHY & TIME (AL-HIJR) -->
+        <section id="sec-map" class="tab-content hidden space-y-8 animate-fade">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <!-- Time & Place Info Card -->
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-amber-200 dark:border-slate-700 shadow-md space-y-5">
+                    <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-3">
+                        <h3 class="font-bold text-lg text-amber-900 dark:text-amber-300 flex items-center gap-2">
+                            <i class="fa-solid fa-map-pin text-amber-500"></i>
+                            مكانه وزمانه (تفاصيل المخطوطة)
+                        </h3>
+                        <span class="text-xs bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 px-2.5 py-1 rounded-full font-bold">الحِجْر</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-3.5 bg-amber-50 dark:bg-slate-700/50 rounded-2xl border border-amber-200 dark:border-slate-600 space-y-1">
+                            <span class="text-xs font-bold text-amber-800 dark:text-amber-300 block">🏙️ البلد:</span>
+                            <p class="text-sm font-bold text-slate-800 dark:text-slate-100">الحِجْر (مدائن صالح)</p>
+                        </div>
+                        <div class="p-3.5 bg-amber-50 dark:bg-slate-700/50 rounded-2xl border border-amber-200 dark:border-slate-600 space-y-1">
+                            <span class="text-xs font-bold text-amber-800 dark:text-amber-300 block">👥 القوم:</span>
+                            <p class="text-sm font-bold text-slate-800 dark:text-slate-100">قوم ثمود</p>
+                        </div>
+                        <div class="p-3.5 bg-amber-50 dark:bg-slate-700/50 rounded-2xl border border-amber-200 dark:border-slate-600 space-y-1">
+                            <span class="text-xs font-bold text-amber-800 dark:text-amber-300 block">📍 المكان:</span>
+                            <p class="text-sm font-bold text-slate-800 dark:text-slate-100">شمال غرب الجزيرة العربية (العُلا حالياً)</p>
+                        </div>
+                        <div class="p-3.5 bg-amber-50 dark:bg-slate-700/50 rounded-2xl border border-amber-200 dark:border-slate-600 space-y-1">
+                            <span class="text-xs font-bold text-amber-800 dark:text-amber-300 block">⏳ الزمان:</span>
+                            <p class="text-sm font-bold text-slate-800 dark:text-slate-100">بعد هلاك قوم عاد</p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 bg-slate-900 text-amber-100 rounded-2xl border border-amber-500/30 space-y-2 text-xs leading-relaxed">
+                        <span class="font-bold text-amber-400 block text-sm">﴿ وَتَنْحِتُونَ مِنَ الْجِبَالِ بُيُوتًا فَارِهِينَ ﴾</span>
+                        <p class="opacity-90">
+                            كان قوم ثمود خلفاء في الأرض بعد عاد، وآتاهم الله بسطة في العمارة فنحتوا القصور والمقابر داخل الصخور الجبلية الصلبة بصورة مبهرة وماتزال آثارهم بالحِجْر (مدائن صالح) قائمة إلى اليوم شاهدة على قدرتهم وهلاكهم.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Interactive Map Graphic SVG -->
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-amber-200 dark:border-slate-700 shadow-md space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-3">
+                        <h3 class="font-bold text-lg text-amber-900 dark:text-amber-300 flex items-center gap-2">
+                            <i class="fa-solid fa-earth-africa text-amber-500"></i>
+                            خريطة موطن قوم ثمود (شمال غرب الجزيرة العربية)
+                        </h3>
+                        <span class="text-xs bg-orange-100 dark:bg-orange-900/50 text-orange-800 dark:text-orange-200 px-2.5 py-1 rounded-full font-bold">الحِجْر / العُلا</span>
+                    </div>
+
+                    <!-- SVG Graphic Map -->
+                    <div class="relative w-full h-80 bg-amber-50 dark:bg-slate-900 rounded-2xl border border-amber-300 dark:border-slate-700 overflow-hidden flex items-center justify-center p-2">
+                        <svg viewBox="0 0 800 500" class="w-full h-full text-amber-800 dark:text-amber-200">
+                            <!-- Background Sea -->
+                            <rect width="800" height="500" fill="#bae6fd" class="dark:fill-slate-950"/>
+                            
+                            <!-- Red Sea & Arabian Peninsula Shape -->
+                            <path d="M 80 50 L 220 50 L 300 220 L 260 480 L 100 480 Z" fill="#38bdf8" opacity="0.4" />
+                            <path d="M 240 40 Q 420 30 650 80 T 760 300 L 680 480 L 300 480 Z" fill="#fef3c7" stroke="#d97706" stroke-width="3" class="dark:fill-slate-800 dark:stroke-amber-600"/>
+
+                            <!-- Mountain Rock Icon Artwork -->
+                            <path d="M 330 180 L 360 120 L 390 180 Z" fill="#b45309"/>
+                            <path d="M 370 180 L 400 110 L 430 180 Z" fill="#d97706"/>
+
+                            <!-- Location 1: Al-Hijr (Thamud City) -->
+                            <g class="cursor-pointer hover:opacity-80 transition" onclick="showLocationDetails('hijr')">
+                                <circle cx="380" cy="160" r="16" fill="#e11d48" />
+                                <circle cx="380" cy="160" r="9" fill="#ffffff" />
+                                <text x="405" y="165" fill="#0f172a" class="dark:fill-amber-200" font-size="18" font-weight="bold" font-family="Cairo">📍 الحِجْر (مدائن صالح)</text>
+                            </g>
+
+                            <!-- Location 2: Tabuk / North Route -->
+                            <g class="cursor-pointer hover:opacity-80 transition" onclick="showLocationDetails('north')">
+                                <circle cx="330" cy="100" r="11" fill="#0284c7" />
+                                <circle cx="330" cy="100" r="5" fill="#ffffff" />
+                                <text x="350" y="105" fill="#0f172a" class="dark:fill-amber-200" font-size="15" font-weight="bold" font-family="Cairo">⛰️ طريق الشام وتبوك</text>
+                            </g>
+
+                            <!-- Location 3: South (Hadramaut / Ad former lands) -->
+                            <g class="cursor-pointer hover:opacity-80 transition" onclick="showLocationDetails('south')">
+                                <circle cx="540" cy="380" r="11" fill="#10b981" />
+                                <circle cx="540" cy="380" r="5" fill="#ffffff" />
+                                <text x="560" y="385" fill="#0f172a" class="dark:fill-amber-200" font-size="15" font-weight="bold" font-family="Cairo">🐪 ديار عاد السابقة (الجنوب)</text>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Location Dynamic Detail Box -->
+                    <div id="locDetailsBox" class="p-4 bg-amber-50 dark:bg-slate-700/60 rounded-2xl border border-amber-300 dark:border-slate-600 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+                        <p class="font-bold text-amber-800 dark:text-amber-300 mb-1" id="locDetailsTitle">💡 انقر على أحد المعالم في الخريطة أعلاه</p>
+                        <p id="locDetailsDesc">انقر على منطقة الحِجْر (مدائن صالح) أو الطرق المجاورة للتعرف على الجغرافيا التاريخية لقوم ثمود.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SECTION 4: MIRACLE OF SHE-CAMEL, LESSONS & DUA -->
+        <section id="sec-miracle" class="tab-content hidden space-y-8 animate-fade">
+            
+            <!-- She-Camel Miracle Highlight Card (Matching Infographic) -->
+            <div class="bg-gradient-to-r from-amber-950 via-stone-900 to-amber-900 text-amber-100 rounded-3xl p-6 sm:p-8 border-2 border-amber-500/40 shadow-2xl grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+                <div class="md:col-span-2 space-y-4">
+                    <span class="bg-amber-500 text-slate-950 text-xs font-black px-3 py-1 rounded-full">
+                        🐪 معجزة الناقة العظيمة
+                    </span>
+                    <h3 class="text-2xl sm:text-3xl font-black font-quran text-amber-200">خروج الناقة من بين الصخرة</h3>
+                    <p class="text-xs sm:text-sm leading-relaxed text-amber-100/90">
+                        خرجت الناقة من صخرة صماء بإذن الله تعالى، وكانت آية باهرة وتحدياً عظيماً لقوم ثمود الذين اشترطوا إخراجها بصفات معينة لم يُخلق مثلها.
+                    </p>
+                    <blockquote class="font-quran text-xl text-amber-300 bg-black/40 p-3.5 rounded-2xl border border-amber-500/30">
+                        ﴿ فَنَاقَةُ اللَّهِ لَكُمْ آيَةً ﴾ <span class="text-xs font-sans font-bold text-amber-400">[الشعراء: 155]</span>
+                    </blockquote>
+                </div>
+
+                <!-- Info Box about She-Camel Milk & Drinking Day -->
+                <div class="bg-black/50 backdrop-blur p-4 rounded-2xl border border-amber-500/30 space-y-2 text-xs">
+                    <h4 class="font-bold text-amber-400 text-sm border-b border-amber-500/30 pb-1.5 flex items-center gap-1.5">
+                        <i class="fa-solid fa-droplet text-blue-400"></i>
+                        معلومة مهمة عن الناقة
+                    </h4>
+                    <p class="text-slate-200 leading-relaxed">
+                        ناقة ثمود كانت **تشرب يوماً معلوماً** وتكفي البئر كلها، وكان القوم يشربون من لبنها العظيم في اليوم التالي وينتفعون بصوفها، ولم تكن تؤذيهم قط!
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <!-- Lessons Learned Card (Matching Infographic) -->
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-amber-200 dark:border-slate-700 shadow space-y-4">
+                    <div class="flex items-center gap-3 border-b border-amber-100 dark:border-slate-700 pb-3">
+                        <div class="w-10 h-10 rounded-2xl bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-400 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-amber-900 dark:text-amber-200">الدروس المستفادة من القصة</h3>
+                    </div>
+
+                    <ul class="space-y-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                        <li class="flex items-center gap-3 p-3 rounded-2xl bg-amber-50 dark:bg-slate-700/40 border border-amber-200/60 dark:border-slate-600">
+                            <i class="fa-solid fa-asterisk text-amber-500"></i>
+                            <span><b>أطيع الله ورسوله:</b> الانقياد لأوامر الله وتصديق أنبيائه.</span>
+                        </li>
+                        <li class="flex items-center gap-3 p-3 rounded-2xl bg-amber-50 dark:bg-slate-700/40 border border-amber-200/60 dark:border-slate-600">
+                            <i class="fa-solid fa-asterisk text-amber-500"></i>
+                            <span><b>لا تكذب على الله:</b> الابتعاد عن افتراء الكذب والتكذيب بالآيات.</span>
+                        </li>
+                        <li class="flex items-center gap-3 p-3 rounded-2xl bg-amber-50 dark:bg-slate-700/40 border border-amber-200/60 dark:border-slate-600">
+                            <i class="fa-solid fa-asterisk text-amber-500"></i>
+                            <span><b>اشكر نعم الله:</b> اعتراف الفضل لله على المأوى والقوة والماء.</span>
+                        </li>
+                        <li class="flex items-center gap-3 p-3 rounded-2xl bg-amber-50 dark:bg-slate-700/40 border border-amber-200/60 dark:border-slate-600">
+                            <i class="fa-solid fa-asterisk text-amber-500"></i>
+                            <span><b>لا تتكبر في الأرض:</b> الكبر بطَرُ الحق وغطاء البصيرة.</span>
+                        </li>
+                        <li class="flex items-center gap-3 p-3 rounded-2xl bg-amber-50 dark:bg-slate-700/40 border border-amber-200/60 dark:border-slate-600">
+                            <i class="fa-solid fa-asterisk text-amber-500"></i>
+                            <span><b>عاقبة العصيان والهلاك:</b> العناد ينتهي بالخسارة والدماء.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Supplication & Interactive Dhikr Counter Card (Matching Infographic) -->
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-amber-200 dark:border-slate-700 shadow space-y-6 text-center">
+                    <div class="flex items-center justify-between border-b border-amber-100 dark:border-slate-700 pb-3">
+                        <h3 class="font-bold text-lg text-amber-900 dark:text-amber-200 flex items-center gap-2">
+                            <i class="fa-solid fa-hands-praying text-amber-500"></i>
+                            دعاء مأثور (من المخطوطة)
+                        </h3>
+                        <span class="text-xs bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 px-2.5 py-1 rounded-full font-bold">دعاء المأثور</span>
+                    </div>
+
+                    <div class="p-6 bg-gradient-to-r from-slate-900 to-amber-950 text-amber-100 rounded-2xl shadow-inner space-y-3">
+                        <p class="text-xs text-amber-300">الدعاء المكتوب في الصفحة التعليمية:</p>
+                        <blockquote class="font-quran text-2xl font-bold text-amber-200 leading-relaxed">
+                            « اللَّهُمَّ اجْعَلْنَا مِنَ الشَّاكِرِينَ لِنِعْمَتِكَ، وَالطَّائِعِينَ لَكَ وَلِرُسُلِكَ »
+                        </blockquote>
+                    </div>
+
+                    <!-- Interactive Counter -->
+                    <div class="bg-amber-50 dark:bg-slate-700/50 p-5 rounded-2xl border border-amber-300 dark:border-slate-600 space-y-3">
+                        <p class="text-xs font-bold text-slate-700 dark:text-slate-300">عداد الذكر والتكرار التفاعلي:</p>
+                        <div class="flex items-center justify-center gap-4">
+                            <span id="duaCounter" class="text-4xl font-black text-amber-600 dark:text-amber-400 font-mono">0</span>
+                            <button onclick="incrementDua()" class="bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 font-black px-6 py-3 rounded-2xl shadow-lg transition flex items-center gap-2 text-sm">
+                                <i class="fa-solid fa-plus"></i>
+                                أدعُ واذكر
+                            </button>
+                            <button onclick="resetDua()" title="إعادة ضبط العداد" class="p-3 bg-slate-200 dark:bg-slate-600 hover:bg-slate-300 text-slate-700 dark:text-slate-200 rounded-xl transition text-xs">
+                                <i class="fa-solid fa-rotate-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button onclick="copyDuaText()" class="w-full bg-slate-900 hover:bg-slate-800 text-amber-200 px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-copy"></i>
+                        نسخ الدعاء المأثور
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SECTION 5: INTERACTIVE QUIZ -->
+        <section id="sec-quiz" class="tab-content hidden space-y-8 animate-fade">
+            
+            <div class="max-w-3xl mx-auto space-y-6">
+                
+                <div class="text-center space-y-2">
+                    <span class="bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300 text-xs font-bold px-3 py-1 rounded-full">
+                        🧠 اختبر حصيلتك ومعلوماتك
+                    </span>
+                    <h2 class="text-3xl font-black font-quran text-amber-900 dark:text-amber-300">اختبار معلومات قصة سيدنا صالح عليه السلام</h2>
+                    <p class="text-sm text-slate-600 dark:text-slate-400">أجب عن الأسئلة المأخوذة مباشرة من المخطوطة والمحتوى التعليمي</p>
+                </div>
+
+                <!-- Quiz Card Container -->
+                <div class="bg-white dark:bg-slate-800 p-6 sm:p-8 rounded-3xl border-2 border-amber-300 dark:border-slate-700 shadow-xl space-y-6">
+                    
+                    <!-- Progress & Score Header -->
+                    <div class="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700 pb-3">
+                        <span id="quizProgressText">السؤال 1 من 5</span>
+                        <span id="quizScoreText" class="text-amber-600 dark:text-amber-400">النقاط: 0</span>
+                    </div>
+
+                    <!-- Question Container -->
+                    <div id="quizQuestionBox" class="space-y-4">
+                        <h3 id="questionTitle" class="text-xl font-bold text-slate-900 dark:text-amber-100 font-quran">
+                            جاري تحميل السؤال...
+                        </h3>
+
+                        <!-- Options List -->
+                        <div id="quizOptionsContainer" class="grid grid-cols-1 gap-3">
+                            <!-- Options rendered dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Feedback Box -->
+                    <div id="quizFeedback" class="hidden p-4 rounded-2xl text-sm font-bold border space-y-1">
+                        <p id="feedbackTitle"></p>
+                        <p id="feedbackDesc" class="font-normal text-xs opacity-90"></p>
+                    </div>
+
+                    <!-- Next Question Button -->
+                    <div class="flex justify-end pt-2">
+                        <button id="nextQuizBtn" onclick="nextQuizQuestion()" class="hidden bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-6 py-2.5 rounded-xl shadow transition text-sm flex items-center gap-2">
+                            السؤال التالي
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Application Footer -->
+    <footer class="bg-slate-950 text-slate-400 border-t border-slate-800 py-8 mt-12 text-center text-xs">
+        <div class="max-w-7xl mx-auto px-4 space-y-3">
+            <div class="flex justify-center items-center gap-2 text-amber-400 font-bold text-sm">
+                <i class="fa-solid fa-mountain-city"></i>
+                <span>قصة صالح عليه السلام — تطبيق تفاعلي تعليمي شريف</span>
+            </div>
+            <p class="text-slate-500">مستوحى من المخطوطة والقرآن الكريم لمساندة دراسة قصص الأنبياء عليهم السلام.</p>
+            <p class="text-slate-600">﴿ فَكَذَّبُوهُ فَعَقَرُوهَا فَدَمَّرْنَاهُمْ دَمْرًا وَمَا تُغْنِي الْمُعْجِزَاتُ عَنِ الْقَوْمِ الْمُجْرِمِينَ ﴾</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Element -->
+    <div id="toast" class="fixed bottom-5 left-5 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl border border-amber-500/40 text-xs font-bold transition transform translate-y-20 opacity-0 pointer-events-none z-50 flex items-center gap-2">
+        <i class="fa-solid fa-circle-info text-amber-400"></i>
+        <span id="toastMsg">إشعار</span>
+    </div>
+
+    <script>
+        // Global App State Variables
+        let currentTab = 'dashboard';
+        let currentStoryStep = 1;
+        let isAudioPlaying = false;
+        let duaCount = 0;
+        let currentQuizIndex = 0;
+        let quizScore = 0;
+        let isQuestionAnswered = false;
+
+        // 6 Timeline Steps Data matching infographic (1-6)
+        const storyStepsData = [
+            {
+                step: 1,
+                title: "1. بعث الله صالحاً إلى قوم ثمود",
+                quranVerse: "﴿ وَإِلَىٰ ثَمُودَ أَخَاهُمْ صَالِحًا ۚ قَالَ يَا قَوْمِ اعْبُدُوا اللَّهَ مَا لَكُم مِّنْ إِلَٰهٍ غَيْرُهُ ﴾ [هود: 61]",
+                desc: "أرسل الله تعالى نبيه صالحاً عليه السلام هادياً ومبشراً ونذيراً إلى قوم ثمود الذين أتاهم الله القوة ونحت الجبال والعمائر الفارهة.",
+                icon: "fa-paper-plane",
+                benefit: "الله يبعث الرسل للأمم ليذكّروهم بفضله وينذروهم الشرك."
+            },
+            {
+                step: 2,
+                title: "2. الدعوة إلى توحيد الله وترك الأصنام",
+                quranVerse: "﴿ هُوَ أَنشَأَكُم مِّنَ الْأَرْضِ وَاسْتَعْمَرَكُمْ فِيهَا فَاسْتَغْفِرُوهُ ثُمَّ تُوبُوا إِلَيْهِ ﴾ [هود: 61]",
+                desc: "دعا سيدنا صالح قومه لإفراد الله بالعبادة ونبذ عبادة الأصنام التي لا تنفع ولا تضر، وذكّرهم بنعم الله عليهم واستخلافه لهم في الأرض.",
+                icon: "fa-hands-praying",
+                benefit: "التوحيد هو أصل الإصلاح وسبب بركة الأقوام ونمائها."
+            },
+            {
+                step: 3,
+                title: "3. طلب المعجزة وإخراج الناقة من الصخرة",
+                quranVerse: "﴿ قَالَ هَٰذِهِ نَاقَةٌ لَّهَا شِرْبٌ وَلَكُمْ شِرْبُ يَوْمٍ مَّعْلُومٍ ﴾ [الشعراء: 155]",
+                desc: "طلب القوم معجزة تعجيزية، فدعا صالح ربه فأخرج لهم الناقة العظيمة من قلب الصخرة الصماء آية مبصرة ومشهودة للجميع.",
+                icon: "fa-wand-magic-sparkles",
+                benefit: "الآيات والمعجزات من عند الله وحده لإتمام الحجة على العباد."
+            },
+            {
+                step: 4,
+                title: "4. جعل لها يوماً تشرب فيه وتنبيههم بعدم المساس",
+                quranVerse: "﴿ وَلَا تَمَسُّوهَا بِسُوءٍ فَيَأْخُذَكُمْ عَذَابُ يَوْمٍ عَظِيمٍ ﴾ [الشعراء: 156]",
+                desc: "جعل الله للناقة يوماً كاملاً تشرب فيه من البئر، ويوماً لقوم ثمود، وحذرهم نبي الله صالح أشد التحذير من أن يمسوها بأي سوء.",
+                icon: "fa-faucet-drip",
+                benefit: "مراعاة شروط الله وعدم تجاوز الحدود المقررة في شريعته."
+            },
+            {
+                step: 5,
+                title: "5. عقر الناقة وعتو القوم عن أمر ربهم",
+                quranVerse: "﴿ فَعَقَرُوا النَّاقَةَ وَعَتَوْا عَنْ أَمْرِ رَبِّهِمْ وَقَالُوا يَا صَالِحُ ائْتِنَا بِمَا تَعِدُنَا ﴾ [الأعراف: 77]",
+                desc: "تآمر شقاة القوم بقيادة قدار بن سالف وعقروا الناقة تجبراً واستكباراً، واستعجلوا نزول العذاب الإلهي بالاستهزاء.",
+                icon: "fa-skull",
+                benefit: "التكبر والطغيان يوردان الإنسان موارد الهلاك والشؤم."
+            },
+            {
+                step: 6,
+                title: "6. أخذهم العذاب وتدميرهم دمراً",
+                quranVerse: "﴿ فَأَخَذَتْهُمُ الرَّجْفَةُ فَأَصْبَحُوا فِي دَارِهِمْ جَاثِمِينَ ﴾ [الأعراف: 78]",
+                desc: "حلّ عليهم العذاب الصارم بالصيحة الجبارة والرجفة المهلكة، فأصبحوا في ديارهم وجبالهم جاثمين ميتين، ودمرهم الله دمراً.",
+                icon: "fa-bolt",
+                benefit: "لا تنفع الحصون ولا نحت الجبال من عذاب الله إذا جاء أمره."
+            }
+        ];
+
+        // Quiz Questions Data matching infographic content
+        const quizQuestions = [
+            {
+                q: "ما معنى اسم نبي الله «صالح» عليه السلام؟",
+                options: [
+                    "مشتق من الصلاح وهو ضد الفساد",
+                    "مشتق من القوة الشديدة",
+                    "مشتق من نحت الصخور",
+                    "مشتق من الكثرة والغنى"
+                ],
+                correct: 0,
+                explanation: "الصالح هو صاحب الصلاح والتقوى، وهو ضد الفساد والشر."
+            },
+            {
+                q: "أين كانت مساكن قوم ثمود كما ورد في المخطوطة؟",
+                options: [
+                    "في بابل بالتقريب",
+                    "في الحِجْر (شمال غرب الجزيرة العربية)",
+                    "في الأحقاف بجهة اليمن",
+                    "في وادي النيل"
+                ],
+                correct: 1,
+                explanation: "سكن قوم ثمود منطقة الحِجْر شمال غرب الجزيرة العربية (العُلا حالياً)."
+            },
+            {
+                q: "ما هي المعجزة العظيمة التي أخرجها الله لسيدنا صالح بناءً على طلب قومه؟",
+                options: [
+                    "انفلاق البحر",
+                    "خروج الناقة من الصخرة",
+                    "عصا تتحول إلى ثعبان",
+                    "نزول المائدة من السماء"
+                ],
+                correct: 1,
+                explanation: "أخرج الله الناقة آية عظيمة ومبصرة من قلب الصخرة الصلبة."
+            },
+            {
+                q: "كيف تم تقسيم شرب الماء من البئر بين الناقة وقوم ثمود؟",
+                options: [
+                    "تشرب الناقة في الليل والقوم في النهار",
+                    "تشرب الناقة يوماً معلوماً وللقوم يوماً آخراً",
+                    "تشرب الناقة ساعة واحدة فقط يومياً",
+                    "يشربون جميعاً في نفس الوقت"
+                ],
+                correct: 1,
+                explanation: "قال تعالى: ﴿قَالَ هَٰذِهِ نَاقَةٌ لَّهَا شِرْبٌ وَلَكُمْ شِرْبُ يَوْمٍ مَّعْلُومٍ﴾."
+            },
+            {
+                q: "ما هو المصير والعذاب الذي أهلك الله به قوم ثمود لما عقروا الناقة؟",
+                options: [
+                    "الطوفان والمطر السجيل",
+                    "الخسف في البحر",
+                    "أخذتهم الصيحة والرجفة فدُمروا دمراً",
+                    "ريح صرصر عاتية 7 ليالٍ"
+                ],
+                correct: 2,
+                explanation: "أرسل الله عليهم الصيحة والرجفة فأصبحوا في ديارهم جاثمين."
+            }
+        ];
+
+        window.onload = function() {
+            renderStoryStep(currentStoryStep);
+            loadQuizQuestion(currentQuizIndex);
+        };
+
+        // Tab Switching Logic
+        function switchTab(tabId) {
+            currentTab = tabId;
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-amber-500', 'text-slate-950', 'shadow-md');
+                btn.classList.add('text-amber-200');
+            });
+
+            const activeContent = document.getElementById('sec-' + tabId);
+            const activeBtn = document.getElementById('tab-' + tabId);
+
+            if (activeContent) activeContent.classList.remove('hidden');
+            if (activeBtn) {
+                activeBtn.classList.add('bg-amber-500', 'text-slate-950', 'shadow-md');
+                activeBtn.classList.remove('text-amber-200');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Render Story Timeline Step
+        function renderStoryStep(stepNum) {
+            currentStoryStep = stepNum;
+            const data = storyStepsData.find(s => s.step === stepNum);
+            const container = document.getElementById('storyCardContent');
+
+            if (!data || !container) return;
+
+            // Highlight Stepper Nav
+            document.querySelectorAll('.step-nav-btn').forEach((btn, idx) => {
+                const btnStep = idx + 1;
+                if (btnStep === stepNum) {
+                    btn.className = "step-nav-btn flex-1 min-w-[110px] text-center p-2 rounded-xl transition font-bold text-xs flex flex-col items-center gap-1 bg-amber-500 text-slate-950 shadow";
+                    btn.querySelector('span').className = "w-7 h-7 rounded-full bg-slate-950 text-amber-400 flex items-center justify-center font-bold";
+                } else {
+                    btn.className = "step-nav-btn flex-1 min-w-[110px] text-center p-2 rounded-xl transition font-bold text-xs flex flex-col items-center gap-1 text-slate-600 dark:text-slate-300 hover:bg-amber-100 dark:hover:bg-slate-700";
+                    btn.querySelector('span').className = "w-7 h-7 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 flex items-center justify-center font-bold";
+                }
+            });
+
+            document.getElementById('stepIndicator').innerText = `المرحلة ${stepNum} من ${storyStepsData.length}`;
+
+            container.innerHTML = `
+                <div class="space-y-6 animate-fade">
+                    <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center text-2xl border border-amber-400/30">
+                                <i class="fa-solid ${data.icon}"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold text-amber-600 dark:text-amber-400">المرحلة رقم ${data.step}</span>
+                                <h3 class="text-2xl font-black font-quran text-slate-900 dark:text-amber-100">${data.title}</h3>
+                            </div>
+                        </div>
+                        <button onclick="readTextAloud('${data.title}. ${data.desc}')" title="استمع لهذه المرحلة" class="p-3 bg-amber-100 dark:bg-slate-700 hover:bg-amber-200 text-amber-800 dark:text-amber-200 rounded-xl transition text-sm">
+                            <i class="fa-solid fa-volume-high"></i>
+                        </button>
+                    </div>
+
+                    <blockquote class="p-4 bg-amber-50 dark:bg-slate-900/60 rounded-2xl border-r-4 border-amber-500 font-quran text-lg text-amber-900 dark:text-amber-200">
+                        ${data.quranVerse}
+                    </blockquote>
+
+                    <p class="text-base sm:text-lg text-slate-700 dark:text-slate-200 leading-relaxed">
+                        ${data.desc}
+                    </p>
+
+                    <div class="bg-amber-50 dark:bg-amber-950/40 p-4 rounded-2xl border border-amber-300 dark:border-amber-800 flex items-start gap-3">
+                        <i class="fa-solid fa-lightbulb text-amber-600 dark:text-amber-400 text-lg mt-0.5"></i>
+                        <div>
+                            <span class="text-xs font-bold text-amber-800 dark:text-amber-300 block mb-0.5">الفائدة والعبرة التربوية:</span>
+                            <span class="text-xs sm:text-sm text-amber-900 dark:text-amber-200 font-semibold">${data.benefit}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function jumpToStep(stepNum) {
+            renderStoryStep(stepNum);
+            switchTab('timeline');
+        }
+
+        function nextStoryStep() {
+            if (currentStoryStep < storyStepsData.length) {
+                renderStoryStep(currentStoryStep + 1);
+            } else {
+                showToast("وصلت إلى نهاية مراحل القصة! يمكنك الانتقال لاختبار المعلومات.");
+            }
+        }
+
+        function prevStoryStep() {
+            if (currentStoryStep > 1) {
+                renderStoryStep(currentStoryStep - 1);
+            }
+        }
+
+        // Map Location Details Trigger
+        function showLocationDetails(locKey) {
+            const titleEl = document.getElementById('locDetailsTitle');
+            const descEl = document.getElementById('locDetailsDesc');
+
+            const locations = {
+                hijr: {
+                    title: "📍 الحِجْر (مدائن صالح)",
+                    desc: "الموطن الأصلي لقوم ثمود بشمال غرب الجزيرة العربية، وتشتهر بالجبال والبيوت المنحوتة في الصخر بأناقة هندسية فريدة."
+                },
+                north: {
+                    title: "⛰️ طريق الشام وتبوك",
+                    desc: "الممر التجاري الشمالي القديم الذي مر به نبي الله محمد ﷺ لاحقاً وحذر صحابته من دخول مساكن المعذبين إلا باكين."
+                },
+                south: {
+                    title: "🐪 ديار عاد السابقة (الجنوب)",
+                    desc: "استخلف الله قوم ثمود في الأرض بعد هلاك قوم عاد الذين كانوا مستكبرين بالأحقاف."
+                }
+            };
+
+            const loc = locations[locKey];
+            if (loc && titleEl && descEl) {
+                titleEl.innerText = loc.title;
+                descEl.innerText = loc.desc;
+            }
+        }
+
+        // Dua Counter Logic
+        function incrementDua() {
+            duaCount++;
+            document.getElementById('duaCounter').innerText = duaCount;
+            if (duaCount % 7 === 0) {
+                confetti({ particleCount: 35, spread: 60, origin: { y: 0.7 } });
+                showToast(`ما شاء الله! كررّت الدعاء المأثور ${duaCount} مرّات.`);
+            }
+        }
+
+        function resetDua() {
+            duaCount = 0;
+            document.getElementById('duaCounter').innerText = duaCount;
+            showToast("تم إعادة ضبط العداد.");
+        }
+
+        function copyDuaText() {
+            const text = "اللَّهُمَّ اجْعَلْنَا مِنَ الشَّاكِرِينَ لِنِعْمَتِكَ، وَالطَّائِعِينَ لَكَ وَلِرُسُلِكَ";
+            navigator.clipboard.writeText(text).then(() => {
+                showToast("تم نسخ الدعاء بنجاح!");
+            }).catch(() => {
+                showToast("تم نسخ الدعاء!");
+            });
+        }
+
+        // Quiz Engine Functions
+        function loadQuizQuestion(index) {
+            isQuestionAnswered = false;
+            const qData = quizQuestions[index];
+            const titleEl = document.getElementById('questionTitle');
+            const optionsContainer = document.getElementById('quizOptionsContainer');
+            const feedbackEl = document.getElementById('quizFeedback');
+            const nextBtn = document.getElementById('nextQuizBtn');
+
+            if (!qData || !titleEl || !optionsContainer) return;
+
+            document.getElementById('quizProgressText').innerText = `السؤال ${index + 1} من ${quizQuestions.length}`;
+            document.getElementById('quizScoreText').innerText = `النقاط: ${quizScore}`;
+            feedbackEl.classList.add('hidden');
+            nextBtn.classList.add('hidden');
+
+            titleEl.innerText = `${index + 1}. ${qData.q}`;
+            optionsContainer.innerHTML = '';
+
+            qData.options.forEach((opt, optIndex) => {
+                const btn = document.createElement('button');
+                btn.className = "quiz-opt-btn p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-amber-500 dark:hover:border-amber-400 text-right font-bold text-sm transition text-slate-800 dark:text-slate-100 flex items-center justify-between";
+                btn.onclick = () => checkQuizAnswer(optIndex, btn);
+                btn.innerHTML = `
+                    <span>${opt}</span>
+                    <i class="fa-regular fa-circle text-slate-400"></i>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function checkQuizAnswer(selectedIndex, btnEl) {
+            if (isQuestionAnswered) return;
+            isQuestionAnswered = true;
+
+            const qData = quizQuestions[currentQuizIndex];
+            const feedbackEl = document.getElementById('quizFeedback');
+            const feedbackTitle = document.getElementById('feedbackTitle');
+            const feedbackDesc = document.getElementById('feedbackDesc');
+            const nextBtn = document.getElementById('nextQuizBtn');
+            const allOptionBtns = document.querySelectorAll('.quiz-opt-btn');
+
+            if (selectedIndex === qData.correct) {
+                quizScore += 20;
+                btnEl.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-950');
+                btnEl.querySelector('i').className = "fa-solid fa-circle-check text-emerald-600 text-lg";
+
+                feedbackEl.className = "p-4 rounded-2xl text-sm font-bold border space-y-1 bg-emerald-50 border-emerald-300 text-emerald-900 dark:bg-emerald-950/80 dark:border-emerald-700 dark:text-emerald-200";
+                feedbackTitle.innerText = "إجابة صحيحة! أحسنت 🌟";
+                confetti({ particleCount: 40, spread: 70, origin: { y: 0.7 } });
+            } else {
+                btnEl.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-950');
+                btnEl.querySelector('i').className = "fa-solid fa-circle-xmark text-rose-600 text-lg";
+
+                const correctBtn = allOptionBtns[qData.correct];
+                if (correctBtn) {
+                    correctBtn.classList.add('bg-emerald-50', 'border-emerald-500');
+                }
+
+                feedbackEl.className = "p-4 rounded-2xl text-sm font-bold border space-y-1 bg-rose-50 border-rose-300 text-rose-900 dark:bg-rose-950/80 dark:border-rose-700 dark:text-rose-200";
+                feedbackTitle.innerText = "إجابة غير صحيحة ❌";
+            }
+
+            feedbackDesc.innerText = qData.explanation;
+            feedbackEl.classList.remove('hidden');
+            nextBtn.classList.remove('hidden');
+            document.getElementById('quizScoreText').innerText = `النقاط: ${quizScore}`;
+        }
+
+        function nextQuizQuestion() {
+            if (currentQuizIndex < quizQuestions.length - 1) {
+                currentQuizIndex++;
+                loadQuizQuestion(currentQuizIndex);
+            } else {
+                showQuizResults();
+            }
+        }
+
+        function showQuizResults() {
+            const box = document.getElementById('quizQuestionBox');
+            const feedbackEl = document.getElementById('quizFeedback');
+            const nextBtn = document.getElementById('nextQuizBtn');
+
+            feedbackEl.classList.add('hidden');
+            nextBtn.classList.add('hidden');
+
+            box.innerHTML = `
+                <div class="text-center py-8 space-y-4">
+                    <div class="w-20 h-20 rounded-full bg-amber-500/20 text-amber-500 mx-auto flex items-center justify-center text-4xl border-2 border-amber-400">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <h3 class="text-2xl font-black font-quran text-amber-900 dark:text-amber-200">مبارك! أكملت اختبار قصة سيدنا صالح بنجاح</h3>
+                    <p class="text-lg text-slate-700 dark:text-slate-300">
+                        درجتك النهائية: <span class="font-bold text-amber-600 text-2xl">${quizScore}</span> من 100
+                    </p>
+                    <p class="text-xs text-slate-500">جزاكم الله خيراً ونفعكم بالعبرة والعلم النافع والشكر للطاعات.</p>
+                    <button onclick="restartQuiz()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-6 py-2.5 rounded-xl shadow transition text-sm inline-flex items-center gap-2">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        إعادة الاختبار
+                    </button>
+                </div>
+            `;
+            confetti({ particleCount: 100, spread: 100, origin: { y: 0.6 } });
+        }
+
+        function restartQuiz() {
+            currentQuizIndex = 0;
+            quizScore = 0;
+            loadQuizQuestion(0);
+        }
+
+        // Text-to-Speech Audio Narration
+        function readTextAloud(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'ar-SA';
+                utterance.rate = 0.9;
+                window.speechSynthesis.speak(utterance);
+                showToast("جاري القراءة الصوتية...");
+            } else {
+                showToast("المتصفح لا يدعم القراءة الصوتية التلقائية.");
+            }
+        }
+
+        function playVerseAudio() {
+            readTextAloud("وَإِلىٰ ثَمودَ أَخاهُم صالِحًا قالَ يا قَومِ اعْبُدُوا اللَّهَ ما لَكُم مِن إِلٰهٍ غَيرُهُ");
+        }
+
+        function toggleAudioNarration() {
+            isAudioPlaying = !isAudioPlaying;
+            const soundIcon = document.getElementById('soundIcon');
+            const soundText = document.getElementById('soundText');
+
+            if (isAudioPlaying) {
+                soundIcon.className = "fa-solid fa-volume-xmark text-amber-400";
+                soundText.innerText = "إيقاف القراءة";
+                readTextAloud("قصة سيدنا صالح عليه السلام نبي قوم ثمود، الذي أرسله الله إلى أهل الحجر بالناقة المعجزة.");
+            } else {
+                soundIcon.className = "fa-solid fa-volume-high text-amber-400";
+                soundText.innerText = "القراءة الصوتية";
+                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            }
+        }
+
+        // Dark Mode Toggle Logic
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            showToast("تم تغيير المظهر!");
+        }
+
+        // Toast Notification System
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            if (!toast || !toastMsg) return;
+
+            toastMsg.innerText = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+            }, 3000);
+        }
+    </script>
+
+    <!-- PWA: Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js').catch(err => console.log('SW registration failed:', err));
+            });
+        }
+    </script>
+</body>
+</html>
